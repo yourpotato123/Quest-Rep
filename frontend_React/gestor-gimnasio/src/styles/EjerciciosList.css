@@ -1,0 +1,52 @@
+.exercise-container {
+  padding: 1.5rem;
+}
+
+.exercise-title {
+  margin-bottom: 1rem;
+}
+
+.exercise-list {
+  padding: 0;
+  list-style: none;
+}
+
+.exercise-card {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.exercise-card-btn {
+  background-color: #d9534f;
+  /* luego lo pasamos a variable */
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-exercise-btn {
+  background-color: #4c8bf5;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-bottom: 15px;
+  transition: 0.2s;
+}
+
+.add-exercise-btn:hover {
+  background-color: #3b6fd6;
+}

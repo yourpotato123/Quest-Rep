@@ -1,0 +1,74 @@
+# Estructura de Archivos - Backend
+
+## Organización de Scripts
+
+```
+backend_FastAPI/
+├── main.py                          # Aplicación principal con seed automático
+├── RPG_ROUTINES_README.txt         # Documentación del sistema
+│
+├── scripts/                         # Scripts de utilidad
+│   ├── seed_rpg_routines.py        # Script maestro de seed de rutinas
+│   ├── seed_global_exercises.py    # Script de seed de ejercicios globales
+│   ├── clases/                     # Scripts de creación de clases RPG
+│   │   ├── add_guerrero_routines.py
+│   │   ├── add_explorador_routines.py
+│   │   ├── add_picaro_routines.py
+│   │   ├── add_caballero_routines.py
+│   │   ├── add_ranger_routines.py
+│   │   ├── add_barbaro_routines.py
+│   │   └── add_monje_routines.py
+│   │
+│   ├── delete_example_routines.py  # Eliminar rutinas de ejemplo
+│   ├── migrate_add_template_fields.py  # Migración de BD
+│   └── create_template_routines.py # Script original (obsoleto)
+│
+├── models/                          # Modelos de datos
+├── routes/                          # Rutas de API
+├── repository/                      # Capa de datos
+└── database.py                      # Configuración de BD
+```
+
+## Archivos Principales
+
+### `seed_rpg_routines.py`
+- Script maestro que ejecuta todos los seeds de clases
+- Se ejecuta automáticamente al iniciar la aplicación
+- Verifica si ya existen rutinas antes de crearlas
+
+### `scripts/clases/`
+- Contiene los 7 scripts individuales de creación de clases RPG
+- Cada script crea 2 rutinas (principiante y avanzado)
+- Pueden ejecutarse individualmente si es necesario
+
+### `RPG_ROUTINES_README.txt`
+- Documentación completa del sistema
+- Instrucciones de uso
+- Descripción de las 7 clases RPG
+
+## Uso
+
+### Ejecución Automática
+Al iniciar el servidor, las rutinas se crean automáticamente:
+```bash
+uvicorn main:app --reload
+```
+
+### Ejecución Manual
+Si necesitas recrear las rutinas:
+```bash
+python seed_rpg_routines.py
+```
+
+### Ejecutar Clase Individual
+```bash
+cd scripts/clases
+python add_guerrero_routines.py
+```
+
+## Beneficios de esta Estructura
+
+✅ **Organización**: Scripts agrupados por función
+✅ **Limpieza**: Raíz del proyecto más ordenada
+✅ **Mantenibilidad**: Fácil encontrar y modificar scripts
+✅ **Escalabilidad**: Fácil agregar nuevas clases RPG

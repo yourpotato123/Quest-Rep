@@ -1,0 +1,19 @@
+# PYTHON / FASTAPI
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+
+# NODE / REACT
+node_modules/
+dist/
+build/
+*.log
+
+# GENERAL
+.DS_Store
+Thumbs.db
+*.sqlite3
