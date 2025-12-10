@@ -6,6 +6,7 @@ __pycache__/
 *.pyd
 .env
 .env.*
+!.env.docker.example
 
 # NODE / REACT
 node_modules/
@@ -17,3 +18,7 @@ build/
 .DS_Store
 Thumbs.db
 *.sqlite3
+
+# VS CODE (allow workspace files)
+.vscode/
+!*.code-workspace

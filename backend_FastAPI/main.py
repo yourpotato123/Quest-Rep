@@ -6,9 +6,6 @@ from database import create_db_and_tables
 # Routers
 from routes.rutinas import router as rutinas_router
 from routes.ejercicios import router as ejercicios_router
-from routes.auth import router as auth_router
-from routes.usuarios import router as usuarios_router
-import models.usuario # Importar para que SQLModel detecte la tabla
 
 app = FastAPI(title="API de Rutinas y Ejercicios")
 
@@ -24,8 +21,6 @@ app.add_middleware(
 # Registrar routers
 app.include_router(rutinas_router)
 app.include_router(ejercicios_router)
-app.include_router(auth_router)
-app.include_router(usuarios_router)
 
 # Crear tablas y seed inicial al iniciar
 @app.on_event("startup")

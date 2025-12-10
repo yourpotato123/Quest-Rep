@@ -16,9 +16,7 @@ from models import (
     EjercicioResponse
 )
 
-from auth import get_current_user
-
-router = APIRouter(prefix="/api/rutinas", tags=["Rutinas"], dependencies=[Depends(get_current_user)])
+router = APIRouter(prefix="/api/rutinas", tags=["Rutinas"])
 
 
 @router.post("/", response_model=RutinaResponse, status_code=status.HTTP_201_CREATED)

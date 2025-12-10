@@ -10,9 +10,7 @@ from models import (
     EjercicioResponse,
 )
 
-from auth import get_current_user
-
-router = APIRouter(prefix="/api/ejercicios", tags=["Ejercicios"], dependencies=[Depends(get_current_user)])
+router = APIRouter(prefix="/api/ejercicios", tags=["Ejercicios"])
 
 #CREATE
 @router.post("/", response_model=EjercicioResponse, status_code=status.HTTP_201_CREATED)
