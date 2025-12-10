@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   getRutinas,
   getRutinaById,
   createRutina,
   updateRutina,
   deleteRutina,
+  deleteEjercicioFromRutina,
 } from "../api/rutinasApi";
 
 export function useRutinas() {
@@ -16,66 +17,66 @@ export function useRutinas() {
   // ================================
   // Cargar TODAS las rutinas
   // ================================
-  const cargarRutinas = async () => {
+  const cargarRutinas = useCallback(async () => {
     try {
       setLoading(true);
       const data = await getRutinas();
       setRutinas(data);
       setError("");
-    } catch (err) {
+    } catch {
       setError("Error al cargar las rutinas");
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   // Se ejecuta 1 sola vez
   useEffect(() => {
     cargarRutinas();
-  }, []);
+  }, [cargarRutinas]);
 
   // ================================
   // Obtener 1 rutina (detalle)
   // ================================
-  const cargarRutina = async (id) => {
+  const cargarRutina = useCallback(async (id) => {
     try {
       setLoading(true);
       const data = await getRutinaById(id);
       setRutina(data);
       setError("");
-    } catch (err) {
+    } catch {
       setError("Error al cargar la rutina");
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   // ================================
   // Crear nueva rutina
   // ================================
-  const crearRutina = async (rutinaData) => {
+  const crearRutina = useCallback(async (rutinaData) => {
     try {
       setLoading(true);
       const nueva = await createRutina(rutinaData);
-      setRutinas([...rutinas, nueva]);
+      setRutinas((prev) => [...prev, nueva]);
       setError("");
       return nueva;
-    } catch (err) {
+    } catch {
       setError("Error al crear la rutina");
       return null;
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   // ================================
   // Editar rutina
   // ================================
-  const editarRutina = async (id, rutinaData) => {
+  const editarRutina = useCallback(async (id, rutinaData) => {
     try {
       setLoading(true);
       const updated = await updateRutina(id, rutinaData);
-      setRutinas(rutinas.map((r) => (r.id === id ? updated : r)));
+      setRutinas((prev) => prev.map((r) => (r.id === id ? updated : r)));
       setError("");
       return updated;
     } catch (err) {
@@ -88,16 +89,16 @@ export function useRutinas() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   // ================================
   // Eliminar rutina
   // ================================
-  const borrarRutina = async (id) => {
+  const borrarRutina = useCallback(async (id) => {
     try {
       setLoading(true);
       await deleteRutina(id);
-      setRutinas(rutinas.filter((r) => r.id !== id));
+      setRutinas((prev) => prev.filter((r) => r.id !== id));
       setError("");
     } catch (err) {
       const errorMsg = err.response?.status === 403
@@ -108,17 +109,24 @@ export function useRutinas() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   // Eliminar ejercicio de una rutina
   const quitarEjercicioDeRutina = async (rutinaId, ejercicioId) => {
     try {
       setLoading(true);
       await deleteEjercicioFromRutina(rutinaId, ejercicioId);
-      // Actualizar el estado para quitar el ejercicio
-      setEjercicios(ejercicios.filter((e) => e.id !== ejercicioId));
+      setRutina((prev) => {
+        if (prev && prev.id === rutinaId && prev.ejercicios) {
+          return {
+            ...prev,
+            ejercicios: prev.ejercicios.filter((e) => e.id !== ejercicioId),
+          };
+        }
+        return prev;
+      });
       setError("");
-    } catch (err) {
+    } catch {
       setError("Error al quitar ejercicio de la rutina");
     } finally {
       setLoading(false);

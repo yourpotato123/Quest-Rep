@@ -11,7 +11,7 @@ import sys
 import os
 
 # Agregar path para importar scripts de clases
-sys.path.append(os.path.join(os.path.dirname(__file__), 'scripts', 'clases'))
+sys.path.append(os.path.join(os.path.dirname(__file__), 'clases'))
 
 def seed_rpg_routines():
     """Crea las rutinas RPG pregeneradas si no existen"""

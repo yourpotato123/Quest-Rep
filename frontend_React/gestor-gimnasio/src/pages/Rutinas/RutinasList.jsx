@@ -18,7 +18,7 @@ export default function RutinasList() {
 
   useEffect(() => {
     cargarRutinas();
-  }, []);
+  }, [cargarRutinas]);
 
   const handleDeleteClick = (e, id) => {
     e.stopPropagation();

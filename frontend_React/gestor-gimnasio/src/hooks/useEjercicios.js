@@ -20,7 +20,7 @@ export function useEjercicios() {
       const data = await getEjercicios();
       setEjercicios(data);
       setError("");
-    } catch (err) {
+    } catch {
       setError("Error al cargar ejercicios");
     } finally {
       setLoading(false);
@@ -35,7 +35,7 @@ export function useEjercicios() {
       const data = await getEjerciciosByRutina(rutinaId);
       setEjercicios(data);
       setError("");
-    } catch (err) {
+    } catch {
       setError("Error al cargar ejercicios de la rutina");
     } finally {
       setLoading(false);
@@ -49,7 +49,7 @@ export function useEjercicios() {
       const nuevo = await createEjercicio(ejercicioData);
       setError("");
       return nuevo;
-    } catch (err) {
+    } catch {
       setError("Error al crear ejercicio");
       return null;
     } finally {
@@ -64,7 +64,7 @@ export function useEjercicios() {
       const nuevo = await addEjercicioToRutina(rutinaId, ejercicioData);
       setEjercicios((prev) => [...prev, nuevo]);
       return nuevo;
-    } catch (err) {
+    } catch {
       setError("Error al agregar ejercicio a rutina");
       return null;
     } finally {
@@ -82,7 +82,7 @@ export function useEjercicios() {
       );
       setError("");
       return actualizado;
-    } catch (err) {
+    } catch {
       setError("Error al actualizar ejercicio");
       return null;
     } finally {
@@ -97,7 +97,7 @@ export function useEjercicios() {
       await deleteEjercicio(id);
       setEjercicios(ejercicios.filter((e) => e.id !== id));
       setError("");
-    } catch (err) {
+    } catch {
       setError("Error al borrar ejercicio");
     } finally {
       setLoading(false);

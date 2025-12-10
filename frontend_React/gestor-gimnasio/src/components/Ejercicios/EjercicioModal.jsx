@@ -11,7 +11,7 @@ export default function EjercicioModal({ ejercicio, onClose, onSave }) {
       setError("");
       await onSave(data); // Llama al hook editarEjercicio en RutinaEdit
       onClose(); // Cerrar modal automáticamente después de guardar exitosamente
-    } catch (err) {
+    } catch {
       setError("Error al guardar el ejercicio");
     } finally {
       setLoading(false);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useRutinas } from "../../hooks/useRutinas";
 import { useEjercicios } from "../../hooks/useEjercicios";
@@ -19,7 +19,10 @@ export default function RutinaEdit() {
     borrarEjercicio,
   } = useEjercicios();
 
-  const [ejerciciosGlobales, setEjerciciosGlobales] = useState([]);
+  // ejerciciosGlobales derivado directamente de 'ejercicios'
+  const ejerciciosGlobales = useMemo(() => {
+    return ejercicios.filter((e) => e.rutina_id === null);
+  }, [ejercicios]);
 
   // Estado para edición inline de nombre y descripción
   const [isEditingInfo, setIsEditingInfo] = useState(false);
@@ -29,34 +32,8 @@ export default function RutinaEdit() {
   // Buscar la rutina seleccionada
   const rutina = rutinas.find((r) => r.id == rutinaId);
 
-  const [calendar, setCalendar] = useState({
-    Lunes: [],
-    Martes: [],
-    Miércoles: [],
-    Jueves: [],
-    Viernes: [],
-  });
-
-  // Cargar rutinas al montar el componente
-  useEffect(() => {
-    cargarRutinas();
-  }, []);
-
-  // Cargar TODOS los ejercicios al montar (incluye globales y de rutinas)
-  useEffect(() => {
-    cargarEjercicios();
-  }, [cargarEjercicios]);
-
-  // Actualizar ejercicios globales cuando cambian los ejercicios
-  useEffect(() => {
-    const globales = ejercicios.filter((e) => e.rutina_id === null);
-    setEjerciciosGlobales(globales);
-  }, [ejercicios]);
-
   // Reconstruir calendario cuando cambian los ejercicios de la rutina
-  useEffect(() => {
-    if (ejercicios.length === 0) return;
-
+  const calendar = useMemo(() => {
     const base = {
       Lunes: [],
       Martes: [],
@@ -64,6 +41,8 @@ export default function RutinaEdit() {
       Jueves: [],
       Viernes: [],
     };
+
+    if (ejercicios.length === 0) return base;
 
     const ejerciciosDeRutina = ejercicios.filter((e) => e.rutina_id == rutinaId);
 
@@ -81,8 +60,22 @@ export default function RutinaEdit() {
       }
     });
 
-    setCalendar(base);
+    return base;
   }, [ejercicios, rutinaId]);
+
+  // Cargar rutinas al montar el componente
+  useEffect(() => {
+    cargarRutinas();
+  }, [cargarRutinas]);
+
+  // Cargar TODOS los ejercicios al montar (incluye globales y de rutinas)
+  useEffect(() => {
+    cargarEjercicios();
+  }, [cargarEjercicios]);
+
+
+
+
 
   // Redirigir si es una rutina plantilla
   useEffect(() => {
@@ -141,25 +134,18 @@ export default function RutinaEdit() {
     try {
       const creado = await agregarEjercicioARutina(rutinaId, nuevoEjercicio);
       if (creado) {
-        // El objeto 'creado' debe tener un ID único asignado por el backend
-        setCalendar((prev) => ({
-          ...prev,
-          [dia]: [...prev[dia], creado],
-        }));
+        // Notificación o feedback opcional
       }
     } catch (err) {
       console.error("Error al agregar ejercicio a la rutina", err);
     }
   };
 
-  const handleDeleteEjercicio = async (ejercicioId, dia) => {
+  const handleDeleteEjercicio = async (ejercicioId) => {
     try {
       await borrarEjercicio(ejercicioId);
+
       // Actualizar el calendario removiendo el ejercicio del día correspondiente
-      setCalendar((prev) => ({
-        ...prev,
-        [dia]: prev[dia].filter((e) => e.id !== ejercicioId),
-      }));
     } catch (err) {
       console.error("Error al eliminar ejercicio", err);
     }
@@ -339,13 +325,7 @@ export default function RutinaEdit() {
           onSave={async (data) => {
             const actualizado = await editarEjercicio(modalEjercicio.id, data);
             if (actualizado) {
-              setCalendar((prev) => {
-                const nuevo = { ...prev };
-                nuevo[modalEjercicio.dia_semana] = nuevo[
-                  modalEjercicio.dia_semana
-                ].map((e) => (e.id === modalEjercicio.id ? { ...e, ...data } : e));
-                return nuevo;
-              });
+              // Actualización automática por useMemo
             }
           }}
         />

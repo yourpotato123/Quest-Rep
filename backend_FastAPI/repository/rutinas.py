@@ -17,7 +17,7 @@ class RutinaRepository:
 
     # Crear
     def create(self, data: RutinaCreate) -> Rutina:
-        rutina = Rutina(**data.dict())
+        rutina = Rutina(**data.model_dump())
         self.session.add(rutina)
         self.session.commit()
         self.session.refresh(rutina)
@@ -43,7 +43,7 @@ class RutinaRepository:
         if not rutina:
             return None
 
-        update_data = data.dict(exclude_unset=True)
+        update_data = data.model_dump(exclude_unset=True)
         for key, value in update_data.items():
             setattr(rutina, key, value)
 

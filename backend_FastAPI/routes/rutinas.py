@@ -1,10 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from typing import List
-from fastapi import Depends
 from sqlmodel import Session
 from database import get_session
 
-from database import get_session
 from models.ejercicios import Ejercicio, EjercicioBase, EjercicioResponse
 from repository import RutinaRepository, EjercicioRepository
 from models import (
@@ -133,25 +131,4 @@ def eliminar_ejercicio_de_rutina(rutina_id: int, ejercicio_id: int, session: Ses
 
     return None
 
-@router.post("/{rutina_id}/ejercicios", response_model=EjercicioResponse)
-def agregar_ejercicio_a_rutina(
-    rutina_id: int,
-    ejercicio: EjercicioBase,   # Solo nombre + notas vienen del original
-    session: Session = Depends(get_session),
-):
-    # Duplicamos el ejercicio con rutina_id incluido
-    nuevo = Ejercicio(
-        nombre=ejercicio.nombre,
-        notas=ejercicio.notas,
-        rutina_id=rutina_id,
-        dia_semana=ejercicio.dia_semana,
-        series=ejercicio.series,
-        repeticiones=ejercicio.repeticiones,
-        peso=ejercicio.peso,
-    )
 
-    session.add(nuevo)
-    session.commit()
-    session.refresh(nuevo)
-
-    return nuevo

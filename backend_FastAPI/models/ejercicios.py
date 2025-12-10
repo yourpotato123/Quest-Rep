@@ -14,7 +14,7 @@ class EjercicioBase(SQLModel):
     series: Optional[int] = None
     nota: Optional[str] = None
     peso: Optional[float] = None
-    peso: Optional[float] = None
+
     dia_semana: Optional[str] = None
     es_predeterminado: bool = Field(default=False)
 
@@ -61,4 +61,4 @@ class EjercicioResponse(EjercicioBase):
     rutina_id: Optional[int] = None
 
     class Config:
-        orm_mode = True
+        from_attributes = True

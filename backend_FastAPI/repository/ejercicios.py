@@ -13,7 +13,7 @@ class EjercicioRepository:
 
     # Crear ejercicio
     def create(self, data: EjercicioCreate) -> Ejercicio:
-        ejercicio = Ejercicio(**data.dict())
+        ejercicio = Ejercicio(**data.model_dump())
         self.session.add(ejercicio)
         self.session.commit()
         self.session.refresh(ejercicio)
@@ -39,7 +39,7 @@ class EjercicioRepository:
         if not ejercicio:
             return None
 
-        update_data = data.dict(exclude_unset=True)
+        update_data = data.model_dump(exclude_unset=True)
         for key, value in update_data.items():
             setattr(ejercicio, key, value)
 

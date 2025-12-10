@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useRutinas } from "../../hooks/useRutinas";
 import { useEjercicios } from "../../hooks/useEjercicios";
@@ -15,18 +15,12 @@ export default function RutinaDetalle() {
   const rutina = rutinas.find((r) => r.id == id);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
-  const [calendar, setCalendar] = useState({
-    Lunes: [],
-    Martes: [],
-    Miércoles: [],
-    Jueves: [],
-    Viernes: [],
-  });
+
 
   // Cargar rutinas al montar
   useEffect(() => {
     cargarRutinas();
-  }, []);
+  }, [cargarRutinas]);
 
   // Cargar todos los ejercicios
   useEffect(() => {
@@ -34,9 +28,7 @@ export default function RutinaDetalle() {
   }, [cargarEjercicios]);
 
   // Reconstruir calendario cuando cambian los ejercicios
-  useEffect(() => {
-    if (ejercicios.length === 0) return;
-
+  const calendar = useMemo(() => {
     const base = {
       Lunes: [],
       Martes: [],
@@ -44,6 +36,8 @@ export default function RutinaDetalle() {
       Jueves: [],
       Viernes: [],
     };
+
+    if (ejercicios.length === 0) return base;
 
     ejercicios
       .filter((e) => e.rutina_id == id)
@@ -53,7 +47,7 @@ export default function RutinaDetalle() {
         }
       });
 
-    setCalendar(base);
+    return base;
   }, [ejercicios, id]);
 
   const handleConfirmDelete = async () => {

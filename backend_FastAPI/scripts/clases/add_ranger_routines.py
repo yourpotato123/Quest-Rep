@@ -6,6 +6,7 @@ Ejecutar con: python add_ranger_routines.py
 from database import engine
 from models import Rutina, Ejercicio
 from sqlmodel import Session
+from scripts.data.exercises_catalog import get_description
 
 def add_ranger_routines():
     with Session(engine) as session:
