@@ -52,10 +52,11 @@ Necesitas Python 3.10+ instalado.
 3.  Instala las dependencias:
     ```powershell
     pip install -r requirements.txt
+    python -m pip install uvicorn[standard]
     ```
 4.  Inicia el servidor:
     ```powershell
-    uvicorn main:app --reload
+    python -m uvicorn main:app --reload
     ```
     El backend correrá en http://localhost:8000 (DB SQLite o Postgres según config, por defecto usará Postgres si tienes, o configura `.env`). **Nota**: Si usas local sin Postgres instalado, puedes necesitar configurar SQLite en `database.py` o instalar Postgres localmente. **Docker incluye Postgres automáticamente**.
 
